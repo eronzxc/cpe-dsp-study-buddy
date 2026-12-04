@@ -1,0 +1,6 @@
+streamlit>=1.38.0
+openai>=1.45.0
+better-profanity>=0.7.0
+numpy>=1.26.0
+scipy>=1.13.0
+matplotlib>=3.9.0
