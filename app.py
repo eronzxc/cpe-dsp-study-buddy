@@ -161,7 +161,7 @@ def initialize_session_state() -> None:
     if "messages" not in st.session_state:
         st.session_state.messages = []
     if "selected_topic" not in st.session_state:
-        st.session_state.selected_topic = "DSP & Transforms"
+        st.session_state.selected_topic = SUBJECT_TOPICS[1]
 
 
 # ===== 3. GUARDRAILS (LAYER 1: PROFANITY & INPUT VALIDATION) =====
@@ -525,10 +525,15 @@ def render_sidebar() -> str:
     """Render sidebar controls, instructions, and academic integrity disclaimer."""
     with st.sidebar:
         st.title("⚙️ Study Buddy Controls")
+        default_index = (
+            SUBJECT_TOPICS.index(st.session_state.selected_topic)
+            if st.session_state.selected_topic in SUBJECT_TOPICS
+            else 0
+        )
         selected_topic = st.selectbox(
             "Subject / Topic Focus",
             options=SUBJECT_TOPICS,
-            index=SUBJECT_TOPICS.index(st.session_state.selected_topic),
+            index=default_index,
         )
         st.session_state.selected_topic = selected_topic
 
