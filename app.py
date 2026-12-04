@@ -25,7 +25,7 @@ import streamlit as st
 # Subject focus options for the sidebar
 SUBJECT_TOPICS = [
     "General CpE",
-    "DSP & Transforms",
+    "Digital Signal Processing (DSP)",
     "Filter Design",
     "Signals & Systems",
     "Embedded Systems & Microprocessors",
